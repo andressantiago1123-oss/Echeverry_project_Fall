@@ -42,7 +42,7 @@ namespace Echeverry_project_Fall
                 {
                     lstOut.Items.Add("Error reading configuration file: " + ex.Message);
 
-                    if (openFileDialog1.ShowDialog() = DialogResult.OK)
+                    if (openFileDialog1.ShowDialog() == DialogResult.OK)
                     {
                         configFileName = openFileDialog1.FileName;
                     }
@@ -100,18 +100,33 @@ namespace Echeverry_project_Fall
         {
             string output = myGame.ToString();
             string[] lines = output.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
-
             foreach (string line in lines)
+            
             {
                 lstOut.Items.Add(line);
             }
             lstOut.Items.Add("-----------------------------------------");
-            
-            StreamWriter outputFile = new StreamWriter(fileName, true);
-            outputFile.WriteLine("----- NEW TRANSACTION (" + DateTime.Now.ToString() + ") -----");
-            outputFile.WriteLine(output);
-            outputFile.WriteLine();
-            outputFile.Close();
+
+            StreamWriter outputFile = null;
+            try
+
+            {
+                outputFile = new StreamWriter(fileName, true);
+                outputFile.WriteLine("----- NEW TRANSACTION (" + DateTime.Now.ToString() + ") -----");
+                outputFile.WriteLine(output);
+                outputFile.WriteLine();
+            }
+            catch (Exception ex)
+            {
+                lstOut.Items.Add("Error saving transaction: " + ex.Message);
+            }
+            finally
+            {
+                if (outputFile != null)
+                {
+                    outputFile.Close();
+                }
+            }
         }
 
         

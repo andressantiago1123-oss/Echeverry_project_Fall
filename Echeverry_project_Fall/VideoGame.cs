@@ -64,7 +64,7 @@ namespace Echeverry_project_Fall
             return "Game Name: " + GameName + Environment.NewLine +
                 "Platform: " + Platform + Environment.NewLine + 
                 "Price: " + GamePrice.ToString("C") + Environment.NewLine +
-                "Tax Rate: " + taxRate.ToString("P0") + Environment.NewLine +
+                "Tax Rate: " + taxRate.ToString("P") + Environment.NewLine +
                 "Tax Amount: " + TaxAmount.ToString("C") + Environment.NewLine +
                 "Total: " + TotalAmount.ToString("C");
 
