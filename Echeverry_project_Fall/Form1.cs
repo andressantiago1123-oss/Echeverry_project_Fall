@@ -9,7 +9,7 @@ namespace Echeverry_project_Fall
 
         private string fileName = "transactions.txt";
         private string configFileName = "config.txt";
-        
+
         public Form1()
         {
             InitializeComponent();
@@ -61,9 +61,9 @@ namespace Echeverry_project_Fall
             } while (fileSuccess == false);
         }
 
-      
-   
-        
+
+
+
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
@@ -77,7 +77,7 @@ namespace Echeverry_project_Fall
 
         private void btnCalculate_Click(object sender, EventArgs e)
         {
-           
+
 
             double price = 0.0;
             bool isPriceValid = double.TryParse(txtGamePrice.Text, out price);
@@ -96,12 +96,12 @@ namespace Echeverry_project_Fall
                 lstOut.Items.Add("ERROR: Please enter a valid numeric price.");
             }
         }
-         private void DisplayAndSaveTransactionToFile()
+        private void DisplayAndSaveTransactionToFile()
         {
             string output = myGame.ToString();
             string[] lines = output.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
             foreach (string line in lines)
-            
+
             {
                 lstOut.Items.Add(line);
             }
@@ -113,7 +113,10 @@ namespace Echeverry_project_Fall
             {
                 outputFile = new StreamWriter(fileName, true);
                 outputFile.WriteLine("----- NEW TRANSACTION (" + DateTime.Now.ToString() + ") -----");
-                outputFile.WriteLine(output);
+                foreach (string line in lines)
+                {
+                    outputFile.WriteLine(line);
+                }
                 outputFile.WriteLine();
             }
             catch (Exception ex)
@@ -129,9 +132,9 @@ namespace Echeverry_project_Fall
             }
         }
 
-        
 
-        
+
+
         private void btnExit_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -159,6 +162,53 @@ namespace Echeverry_project_Fall
             {
                 selectedPlatform = VideoGame.PC_CHOICE;
             }
+        }
+
+        private void displayTransactionsByPlatformToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string[] logLines = new string[1000];
+            int count = 0;
+            StreamReader inputFile = null;
+
+            try
+            {
+                inputFile = new StreamReader(fileName);
+                while (!inputFile.EndOfStream && count < logLines.Length)
+                {
+                    logLines[count] = inputFile.ReadLine();
+                    count++;
+                }
+            }
+            catch (Exception ex)
+            {
+                lstOut.Items.Add("Error reading log file: " + ex.Message);
+                return;
+            }
+            finally
+            {
+                if (inputFile != null)
+                {
+                    inputFile.Close();
+                }
+            }
+
+            lstOut.Items.Clear();
+            lstOut.Items.Add("=== Transactions for " + selectedPlatform + " ===");
+
+            for (int i = 0; i < count; i++)
+            {
+                if (logLines[i] == "Platform: " + selectedPlatform)
+                {
+                    if (i >= 2) lstOut.Items.Add(logLines[i - 2]);
+                    if (i >= 1) lstOut.Items.Add(logLines[i - 1]);
+                    lstOut.Items.Add(logLines[i]);
+                    if (i + 1 < count) lstOut.Items.Add(logLines[i + 1]);
+                    if (i + 2 < count) lstOut.Items.Add(logLines[i + 2]);
+                    if (i + 3 < count) lstOut.Items.Add(logLines[i + 3]);
+                    if (i + 4 < count) lstOut.Items.Add(logLines[i + 4]);
+                    lstOut.Items.Add("-----------------------------------------");
+                }
+            }    
         }
     }
 }

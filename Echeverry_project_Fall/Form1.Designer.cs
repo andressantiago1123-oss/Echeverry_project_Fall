@@ -42,7 +42,11 @@
             radPlayStation = new RadioButton();
             radXbox = new RadioButton();
             openFileDialog1 = new OpenFileDialog();
+            menuStrip1 = new MenuStrip();
+            transactionsToolStripMenuItem = new ToolStripMenuItem();
+            displayTransactionsByPlatformToolStripMenuItem = new ToolStripMenuItem();
             groupBox1.SuspendLayout();
+            menuStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // label1
@@ -183,6 +187,29 @@
             openFileDialog1.Filter = "Text Files (*.txt)|*.txt|All Files (*.*)|*.*";
             openFileDialog1.Title = "Select Configuration File";
             // 
+            // menuStrip1
+            // 
+            menuStrip1.Items.AddRange(new ToolStripItem[] { transactionsToolStripMenuItem });
+            menuStrip1.Location = new Point(0, 0);
+            menuStrip1.Name = "menuStrip1";
+            menuStrip1.Size = new Size(800, 24);
+            menuStrip1.TabIndex = 10;
+            menuStrip1.Text = "menuStrip1";
+            // 
+            // transactionsToolStripMenuItem
+            // 
+            transactionsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { displayTransactionsByPlatformToolStripMenuItem });
+            transactionsToolStripMenuItem.Name = "transactionsToolStripMenuItem";
+            transactionsToolStripMenuItem.Size = new Size(84, 20);
+            transactionsToolStripMenuItem.Text = "Transactions";
+            // 
+            // displayTransactionsByPlatformToolStripMenuItem
+            // 
+            displayTransactionsByPlatformToolStripMenuItem.Name = "displayTransactionsByPlatformToolStripMenuItem";
+            displayTransactionsByPlatformToolStripMenuItem.Size = new Size(245, 22);
+            displayTransactionsByPlatformToolStripMenuItem.Text = "Display Transactions by Platform";
+            displayTransactionsByPlatformToolStripMenuItem.Click += displayTransactionsByPlatformToolStripMenuItem_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -198,11 +225,15 @@
             Controls.Add(txtGameName);
             Controls.Add(label2);
             Controls.Add(label1);
+            Controls.Add(menuStrip1);
+            MainMenuStrip = menuStrip1;
             Name = "Form1";
             Text = "Echeverry_Project_Fall";
             Load += Form1_Load;
             groupBox1.ResumeLayout(false);
             groupBox1.PerformLayout();
+            menuStrip1.ResumeLayout(false);
+            menuStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -223,5 +254,8 @@
         private RadioButton radPlayStation;
         private RadioButton radXbox;
         private OpenFileDialog openFileDialog1;
+        private MenuStrip menuStrip1;
+        private ToolStripMenuItem transactionsToolStripMenuItem;
+        private ToolStripMenuItem displayTransactionsByPlatformToolStripMenuItem;
     }
 }
