@@ -7,11 +7,11 @@ namespace Echeverry_project_Fall
         public const string PLAYSTATION_CHOICE = "PlayStation";
         public const string PC_CHOICE = "PC";
 
-        public static double xboxTaxRate = 0.05;
-        public static double playstationTaxRate = 0.06;
-        public static double pcTaxRate = 0.08;
+        public static double XboxTaxRate { get; set; } = 0.05;
+        public static double PlaystationTaxRate { get; set; } = 0.06;
+        public static double PcTaxRate { get; set; } = 0.08;
 
-        public double taxRate { get; set; } 
+        public double TaxRate { get; set; } 
         public string GameName { get; set; }
         public string Platform { get; set; }
         public double GamePrice { get; set; }
@@ -41,20 +41,20 @@ namespace Echeverry_project_Fall
             switch (Platform)
             {
                 case XBOX_CHOICE:
-                    taxRate = xboxTaxRate;
+                    TaxRate = XboxTaxRate;
                     break;
                 case PLAYSTATION_CHOICE:
-                    taxRate = playstationTaxRate;
+                    TaxRate = PlaystationTaxRate;
                     break;
                 case PC_CHOICE:
-                    taxRate = pcTaxRate;
+                    TaxRate = PcTaxRate;
                     break;
                 default:
-                    taxRate = xboxTaxRate;
+                    TaxRate = XboxTaxRate;
                     break;
             }
 
-            TaxAmount = GamePrice * taxRate;
+            TaxAmount = GamePrice * TaxRate;
             TotalAmount = GamePrice + TaxAmount;
             }
 
@@ -64,7 +64,7 @@ namespace Echeverry_project_Fall
             return "Game Name: " + GameName + Environment.NewLine +
                 "Platform: " + Platform + Environment.NewLine + 
                 "Price: " + GamePrice.ToString("C") + Environment.NewLine +
-                "Tax Rate: " + taxRate.ToString("P") + Environment.NewLine +
+                "Tax Rate: " + TaxRate.ToString("P") + Environment.NewLine +
                 "Tax Amount: " + TaxAmount.ToString("C") + Environment.NewLine +
                 "Total: " + TotalAmount.ToString("C");
 

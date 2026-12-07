@@ -119,7 +119,7 @@
             btnDelete.Name = "btnDelete";
             btnDelete.Size = new Size(75, 57);
             btnDelete.TabIndex = 7;
-            btnDelete.Text = "&Clear";
+            btnDelete.Text = "Cl&ear";
             btnDelete.UseVisualStyleBackColor = true;
             btnDelete.Click += btnDelete_Click;
             // 

@@ -4,6 +4,9 @@ namespace Echeverry_project_Fall
 {
     public partial class Form1 : Form
     {
+        private const string OUTPUT_LISTBOX = "Listbox";
+        private const string OUTPUT_FILE = "File";
+        private const string OUTPUT_BOTH = "Both";
         private VideoGame myGame;
         private string selectedPlatform = "Xbox";
 
@@ -32,9 +35,9 @@ namespace Echeverry_project_Fall
                 {
                     inputFile = new StreamReader(configFileName);
 
-                    VideoGame.xboxTaxRate = double.Parse(inputFile.ReadLine());
-                    VideoGame.playstationTaxRate = double.Parse(inputFile.ReadLine());
-                    VideoGame.pcTaxRate = double.Parse(inputFile.ReadLine());
+                    VideoGame.XboxTaxRate = double.Parse(inputFile.ReadLine());
+                    VideoGame.PlaystationTaxRate = double.Parse(inputFile.ReadLine());
+                    VideoGame.PcTaxRate = double.Parse(inputFile.ReadLine());
 
                     fileSuccess = true;
                 }
@@ -88,49 +91,45 @@ namespace Echeverry_project_Fall
 
                 myGame = new VideoGame(name, price, selectedPlatform);
 
-                DisplayAndSaveTransactionToFile();
+                DisplayOutput(myGame.ToString(), OUTPUT_BOTH);
 
             }
             else
             {
-                lstOut.Items.Add("ERROR: Please enter a valid numeric price.");
+               DisplayOutput("ERROR: Please enter a valid numeric price.", OUTPUT_LISTBOX);
             }
         }
-        private void DisplayAndSaveTransactionToFile()
+        private void DisplayOutput(String message, string outputType)
         {
-            string output = myGame.ToString();
-            string[] lines = output.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
-            foreach (string line in lines)
+            string[] lines = message.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
 
+            if (outputType == OUTPUT_LISTBOX || outputType == OUTPUT_BOTH)
             {
-                lstOut.Items.Add(line);
+                foreach (string line in lines)
+                {
+                    lstOut.Items.Add(line);
+                }
+                lstOut.Items.Add("-----------------------------------------");
             }
-            lstOut.Items.Add("-----------------------------------------");
 
-            StreamWriter outputFile = null;
-            try
-
+            if (outputType == OUTPUT_FILE || outputType == OUTPUT_BOTH)
             {
-                outputFile = new StreamWriter(fileName, true);
-                outputFile.WriteLine("----- NEW TRANSACTION (" + DateTime.Now.ToString() + ") -----");
+                StreamWriter outputFile = new StreamWriter(fileName, true);
+                outputFile.WriteLine("------ NEW TRANSACTION (" + DateTime.Now.ToString() + ") ------");
                 foreach (string line in lines)
                 {
                     outputFile.WriteLine(line);
                 }
                 outputFile.WriteLine();
-            }
-            catch (Exception ex)
-            {
-                lstOut.Items.Add("Error saving transaction: " + ex.Message);
-            }
-            finally
-            {
-                if (outputFile != null)
-                {
-                    outputFile.Close();
-                }
+                outputFile.Close();
             }
         }
+
+
+
+
+
+
 
 
 
@@ -199,13 +198,13 @@ namespace Echeverry_project_Fall
             {
                 if (logLines[i] == "Platform: " + selectedPlatform)
                 {
-                    if (i >= 2) lstOut.Items.Add(logLines[i - 2]);
-                    if (i >= 1) lstOut.Items.Add(logLines[i - 1]);
-                    lstOut.Items.Add(logLines[i]);
-                    if (i + 1 < count) lstOut.Items.Add(logLines[i + 1]);
-                    if (i + 2 < count) lstOut.Items.Add(logLines[i + 2]);
-                    if (i + 3 < count) lstOut.Items.Add(logLines[i + 3]);
-                    if (i + 4 < count) lstOut.Items.Add(logLines[i + 4]);
+                    for (int j = i - 2; j <= i + 4; j++)
+                    {
+                        if (j >= 0 && j < count)
+                        {
+                            lstOut.Items.Add(logLines[j]);
+                        }
+                    }
                     lstOut.Items.Add("-----------------------------------------");
                 }
             }    
