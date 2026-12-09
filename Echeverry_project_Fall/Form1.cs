@@ -12,6 +12,7 @@ namespace Echeverry_project_Fall
 
         private string fileName = "transactions.txt";
         private string configFileName = "config.txt";
+        private Form2 secondForm;
 
         public Form1()
         {
@@ -21,9 +22,10 @@ namespace Echeverry_project_Fall
         private void Form1_Load(object sender, EventArgs e)
         {
             radXbox.Checked = true;
+            secondForm = new Form2();
             ReadConfigFile();
         }
-
+        
         private void ReadConfigFile()
         {
             StreamReader inputFile = null;
@@ -96,7 +98,7 @@ namespace Echeverry_project_Fall
             }
             else
             {
-               DisplayOutput("ERROR: Please enter a valid numeric price.", OUTPUT_LISTBOX);
+                DisplayOutput("ERROR: Please enter a valid numeric price.", OUTPUT_LISTBOX);
             }
         }
         private void DisplayOutput(String message, string outputType)
@@ -165,34 +167,20 @@ namespace Echeverry_project_Fall
 
         private void displayTransactionsByPlatformToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            string[] logLines = new string[1000];
+            const int MAX_LINES = 1000;
+            string[] logLines = new string[MAX_LINES];
             int count = 0;
-            StreamReader inputFile = null;
 
-            try
+            StreamReader inputFile = File.OpenText(fileName);
+            while (!inputFile.EndOfStream)
             {
-                inputFile = new StreamReader(fileName);
-                while (!inputFile.EndOfStream && count < logLines.Length)
-                {
-                    logLines[count] = inputFile.ReadLine();
-                    count++;
-                }
+                logLines[count] = inputFile.ReadLine();
+                count++;
             }
-            catch (Exception ex)
-            {
-                lstOut.Items.Add("Error reading log file: " + ex.Message);
-                return;
-            }
-            finally
-            {
-                if (inputFile != null)
-                {
-                    inputFile.Close();
-                }
-            }
+            inputFile.Close();
 
             lstOut.Items.Clear();
-            lstOut.Items.Add("=== Transactions for " + selectedPlatform + " ===");
+            lstOut.Items.Add("=== Transactions for" + selectedPlatform + "===");
 
             for (int i = 0; i < count; i++)
             {
@@ -200,14 +188,19 @@ namespace Echeverry_project_Fall
                 {
                     for (int j = i - 2; j <= i + 4; j++)
                     {
-                        if (j >= 0 && j < count)
+                        if(j >= 0 && j < count)
                         {
                             lstOut.Items.Add(logLines[j]);
                         }
                     }
                     lstOut.Items.Add("-----------------------------------------");
                 }
-            }    
+            }
+        }
+
+        private void settingsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -45,6 +45,7 @@
             menuStrip1 = new MenuStrip();
             transactionsToolStripMenuItem = new ToolStripMenuItem();
             displayTransactionsByPlatformToolStripMenuItem = new ToolStripMenuItem();
+            settingsToolStripMenuItem = new ToolStripMenuItem();
             groupBox1.SuspendLayout();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -64,7 +65,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 12F);
-            label2.Location = new Point(95, 109);
+            label2.Location = new Point(95, 113);
             label2.Name = "label2";
             label2.Size = new Size(101, 21);
             label2.TabIndex = 1;
@@ -198,7 +199,7 @@
             // 
             // transactionsToolStripMenuItem
             // 
-            transactionsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { displayTransactionsByPlatformToolStripMenuItem });
+            transactionsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { displayTransactionsByPlatformToolStripMenuItem, settingsToolStripMenuItem });
             transactionsToolStripMenuItem.Name = "transactionsToolStripMenuItem";
             transactionsToolStripMenuItem.Size = new Size(84, 20);
             transactionsToolStripMenuItem.Text = "Transactions";
@@ -209,6 +210,13 @@
             displayTransactionsByPlatformToolStripMenuItem.Size = new Size(245, 22);
             displayTransactionsByPlatformToolStripMenuItem.Text = "Display Transactions by Platform";
             displayTransactionsByPlatformToolStripMenuItem.Click += displayTransactionsByPlatformToolStripMenuItem_Click;
+            // 
+            // settingsToolStripMenuItem
+            // 
+            settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
+            settingsToolStripMenuItem.Size = new Size(245, 22);
+            settingsToolStripMenuItem.Text = "&Settings";
+            settingsToolStripMenuItem.Click += settingsToolStripMenuItem_Click;
             // 
             // Form1
             // 
@@ -257,5 +265,6 @@
         private MenuStrip menuStrip1;
         private ToolStripMenuItem transactionsToolStripMenuItem;
         private ToolStripMenuItem displayTransactionsByPlatformToolStripMenuItem;
+        private ToolStripMenuItem settingsToolStripMenuItem;
     }
 }
