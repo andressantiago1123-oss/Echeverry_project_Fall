@@ -36,6 +36,9 @@
             txtPlaystationTaxRate = new TextBox();
             txtPcTaxRate = new TextBox();
             btnReturn = new Button();
+            label1 = new Label();
+            label2 = new Label();
+            label3 = new Label();
             SuspendLayout();
             // 
             // lblXboxTaxRate
@@ -47,7 +50,6 @@
             lblXboxTaxRate.Size = new Size(107, 21);
             lblXboxTaxRate.TabIndex = 0;
             lblXboxTaxRate.Text = "Xbox Tax Rate:";
-            lblXboxTaxRate.Click += label1_Click;
             // 
             // lblPlaystationTaxRate
             // 
@@ -74,7 +76,7 @@
             label4.AutoSize = true;
             label4.Font = new Font("Segoe UI", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label4.ForeColor = Color.FromArgb(0, 192, 192);
-            label4.Location = new Point(292, 32);
+            label4.Location = new Point(98, 26);
             label4.Name = "label4";
             label4.Size = new Size(163, 25);
             label4.TabIndex = 3;
@@ -103,18 +105,49 @@
             // 
             // btnReturn
             // 
-            btnReturn.Location = new Point(86, 277);
+            btnReturn.Location = new Point(149, 272);
             btnReturn.Name = "btnReturn";
             btnReturn.Size = new Size(75, 63);
             btnReturn.TabIndex = 7;
             btnReturn.Text = "&Return";
             btnReturn.UseVisualStyleBackColor = true;
+            btnReturn.Click += btnReturn_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(292, 108);
+            label1.Name = "label1";
+            label1.Size = new Size(17, 15);
+            label1.TabIndex = 8;
+            label1.Text = "%";
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(292, 158);
+            label2.Name = "label2";
+            label2.Size = new Size(17, 15);
+            label2.TabIndex = 9;
+            label2.Text = "%";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(292, 204);
+            label3.Name = "label3";
+            label3.Size = new Size(17, 15);
+            label3.TabIndex = 10;
+            label3.Text = "%";
             // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(403, 450);
+            Controls.Add(label3);
+            Controls.Add(label2);
+            Controls.Add(label1);
             Controls.Add(btnReturn);
             Controls.Add(txtPcTaxRate);
             Controls.Add(txtPlaystationTaxRate);
@@ -125,7 +158,7 @@
             Controls.Add(lblXboxTaxRate);
             Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Name = "Form2";
-            Text = "Form2";
+            Text = "Settings";
             ResumeLayout(false);
             PerformLayout();
         }
@@ -140,5 +173,8 @@
         private TextBox txtPlaystationTaxRate;
         private TextBox txtPcTaxRate;
         private Button btnReturn;
+        private Label label1;
+        private Label label2;
+        private Label label3;
     }
 }

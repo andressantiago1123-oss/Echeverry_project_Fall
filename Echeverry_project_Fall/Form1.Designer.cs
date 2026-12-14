@@ -45,7 +45,7 @@
             menuStrip1 = new MenuStrip();
             transactionsToolStripMenuItem = new ToolStripMenuItem();
             displayTransactionsByPlatformToolStripMenuItem = new ToolStripMenuItem();
-            settingsToolStripMenuItem = new ToolStripMenuItem();
+            settingsToolStripMenuItem1 = new ToolStripMenuItem();
             groupBox1.SuspendLayout();
             menuStrip1.SuspendLayout();
             SuspendLayout();
@@ -190,7 +190,7 @@
             // 
             // menuStrip1
             // 
-            menuStrip1.Items.AddRange(new ToolStripItem[] { transactionsToolStripMenuItem });
+            menuStrip1.Items.AddRange(new ToolStripItem[] { transactionsToolStripMenuItem, settingsToolStripMenuItem1 });
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Size = new Size(800, 24);
@@ -199,10 +199,11 @@
             // 
             // transactionsToolStripMenuItem
             // 
-            transactionsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { displayTransactionsByPlatformToolStripMenuItem, settingsToolStripMenuItem });
+            transactionsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { displayTransactionsByPlatformToolStripMenuItem });
             transactionsToolStripMenuItem.Name = "transactionsToolStripMenuItem";
-            transactionsToolStripMenuItem.Size = new Size(84, 20);
-            transactionsToolStripMenuItem.Text = "Transactions";
+            transactionsToolStripMenuItem.Size = new Size(117, 20);
+            transactionsToolStripMenuItem.Text = "Special Operations";
+            transactionsToolStripMenuItem.Click += transactionsToolStripMenuItem_Click;
             // 
             // displayTransactionsByPlatformToolStripMenuItem
             // 
@@ -211,12 +212,12 @@
             displayTransactionsByPlatformToolStripMenuItem.Text = "Display Transactions by Platform";
             displayTransactionsByPlatformToolStripMenuItem.Click += displayTransactionsByPlatformToolStripMenuItem_Click;
             // 
-            // settingsToolStripMenuItem
+            // settingsToolStripMenuItem1
             // 
-            settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
-            settingsToolStripMenuItem.Size = new Size(245, 22);
-            settingsToolStripMenuItem.Text = "&Settings";
-            settingsToolStripMenuItem.Click += settingsToolStripMenuItem_Click;
+            settingsToolStripMenuItem1.Name = "settingsToolStripMenuItem1";
+            settingsToolStripMenuItem1.Size = new Size(61, 20);
+            settingsToolStripMenuItem1.Text = "Settings";
+            settingsToolStripMenuItem1.Click += settingsToolStripMenuItem1_Click;
             // 
             // Form1
             // 
@@ -265,6 +266,6 @@
         private MenuStrip menuStrip1;
         private ToolStripMenuItem transactionsToolStripMenuItem;
         private ToolStripMenuItem displayTransactionsByPlatformToolStripMenuItem;
-        private ToolStripMenuItem settingsToolStripMenuItem;
+        private ToolStripMenuItem settingsToolStripMenuItem1;
     }
 }

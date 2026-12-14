@@ -25,7 +25,7 @@ namespace Echeverry_project_Fall
             secondForm = new Form2();
             ReadConfigFile();
         }
-        
+
         private void ReadConfigFile()
         {
             StreamReader inputFile = null;
@@ -188,7 +188,7 @@ namespace Echeverry_project_Fall
                 {
                     for (int j = i - 2; j <= i + 4; j++)
                     {
-                        if(j >= 0 && j < count)
+                        if (j >= 0 && j < count)
                         {
                             lstOut.Items.Add(logLines[j]);
                         }
@@ -198,9 +198,16 @@ namespace Echeverry_project_Fall
             }
         }
 
-        private void settingsToolStripMenuItem_Click(object sender, EventArgs e)
+       
+
+        private void transactionsToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void settingsToolStripMenuItem1_Click(object sender, EventArgs e)
+        {
+            secondForm.ShowDialog();
         }
     }
 }
