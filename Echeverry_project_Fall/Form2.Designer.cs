@@ -39,6 +39,7 @@
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
+            lblError = new Label();
             SuspendLayout();
             // 
             // lblXboxTaxRate
@@ -105,7 +106,7 @@
             // 
             // btnReturn
             // 
-            btnReturn.Location = new Point(149, 272);
+            btnReturn.Location = new Point(114, 253);
             btnReturn.Name = "btnReturn";
             btnReturn.Size = new Size(75, 63);
             btnReturn.TabIndex = 7;
@@ -140,11 +141,20 @@
             label3.TabIndex = 10;
             label3.Text = "%";
             // 
+            // lblError
+            // 
+            lblError.AutoSize = true;
+            lblError.Location = new Point(114, 349);
+            lblError.Name = "lblError";
+            lblError.Size = new Size(0, 15);
+            lblError.TabIndex = 11;
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(403, 450);
+            Controls.Add(lblError);
             Controls.Add(label3);
             Controls.Add(label2);
             Controls.Add(label1);
@@ -159,6 +169,7 @@
             Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             Name = "Form2";
             Text = "Settings";
+            Shown += Form2_Shown;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -176,5 +187,6 @@
         private Label label1;
         private Label label2;
         private Label label3;
+        private Label lblError;
     }
 }
