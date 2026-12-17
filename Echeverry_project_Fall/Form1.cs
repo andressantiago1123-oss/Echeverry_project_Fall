@@ -35,7 +35,7 @@ namespace Echeverry_project_Fall
             {
                 try
                 {
-                    inputFile = new StreamReader(configFileName);
+                    inputFile = new StreamReader(secondForm.configFileName);
 
                     VideoGame.XboxTaxRate = double.Parse(inputFile.ReadLine());
                     VideoGame.PlaystationTaxRate = double.Parse(inputFile.ReadLine());
@@ -49,7 +49,7 @@ namespace Echeverry_project_Fall
 
                     if (openFileDialog1.ShowDialog() == DialogResult.OK)
                     {
-                        configFileName = openFileDialog1.FileName;
+                        secondForm.configFileName = openFileDialog1.FileName;
                     }
                     else
                     {

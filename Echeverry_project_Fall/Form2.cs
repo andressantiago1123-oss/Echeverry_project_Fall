@@ -10,7 +10,7 @@ namespace Echeverry_project_Fall
 {
     public partial class Form2 : Form
     {
-        private string configFileName = "config.txt";
+        internal string configFileName = "config.txt";
         public Form2()
         {
             InitializeComponent();
